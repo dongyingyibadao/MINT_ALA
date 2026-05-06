@@ -1,0 +1,107 @@
+{
+  "description": "Encoder latent-space comparison sets for libero dataset",
+  "groups": [
+    {
+      "name": "A_object_swap_pick_basket",
+      "description": "Same action (pick up X and place in basket), different objects. Expect: approach/retract bridge overlaps; grasp-specific islands separate.",
+      "tasks": [
+        {
+          "task": "pick up the orange juice and place it in the basket",
+          "episodes": [807, 829, 832]
+        },
+        {
+          "task": "pick up the ketchup and place it in the basket",
+          "episodes": [808, 809, 815]
+        },
+        {
+          "task": "put the yellow and white mug in the microwave and close it",
+          "episodes": [2, 3, 34]
+        }
+      ]
+    },
+    {
+      "name": "B_object_swap_black_bowl_position",
+      "description": "Same action (pick up black bowl and place on plate), different spatial references. Expect: high trajectory overlap with slight grasp-phase divergence.",
+      "tasks": [
+        {
+          "task": "pick up the black bowl next to the cookie box and place it on the plate",
+          "episodes": [1261, 1274, 1277]
+        },
+        {
+          "task": "pick up the black bowl on the stove and place it on the plate",
+          "episodes": [1267, 1269, 1270]
+        },
+        {
+          "task": "put the bowl on the plate",
+          "episodes": [379, 422, 426]
+        }
+      ]
+    },
+    {
+      "name": "C_compositionality_put_vs_pick",
+      "description": "Sub-skill compositionality: 'put bowl on plate' includes pick-up + place; compare with 'put bowl on stove'. Expect: early phase (approach+grasp) overlaps, late phase diverges by target.",
+      "tasks": [
+        {
+          "task": "put the bowl on the plate",
+          "episodes": [379, 422, 426]
+        },
+        {
+          "task": "put the bowl on the stove",
+          "episodes": [392, 394, 395]
+        },
+        {
+          "task": "put the bowl on top of the cabinet",
+          "episodes": [398, 402, 438]
+        }
+      ]
+    },
+    {
+      "name": "D_unrelated_baseline_6tasks",
+      "description": "6 semantically unrelated tasks covering diverse motion primitives: grasp-place, knob-twist, drawer-pull, place-high, push, multi-step open-close. Expect: clear island separation, low cross-task similarity.",
+      "tasks": [
+        {
+          "task": "pick up the ketchup and place it in the basket",
+          "episodes": [808, 809, 815]
+        },
+        {
+          "task": "turn on the stove",
+          "episodes": [388, 390, 406]
+        },
+        {
+          "task": "open the middle drawer of the cabinet",
+          "episodes": [399, 405, 410]
+        },
+        {
+          "task": "put the bowl on top of the cabinet",
+          "episodes": [398, 402, 438]
+        },
+        {
+          "task": "push the plate to the front of the stove",
+          "episodes": [386, 400, 411]
+        },
+        {
+          "task": "put the yellow and white mug in the microwave and close it",
+          "episodes": [2, 3, 34]
+        }
+      ]
+    },
+    {
+      "name": "E_complex_multi_step",
+      "description": "Multi-step tasks with shared sub-actions: both involve 'put X in basket' but different objects. Expect: per-object grasp phases form islands, transit phases bridge.",
+      "tasks": [
+        {
+          "task": "put both the alphabet soup and the cream cheese box in the basket",
+          "episodes": [7, 9, 25]
+        },
+        {
+          "task": "put both the alphabet soup and the tomato sauce in the basket",
+          "episodes": [8, 13, 26]
+        },
+        {
+          "task": "put both the cream cheese box and the butter in the basket",
+          "episodes": [12, 17, 24]
+        }
+      ]
+    }
+  ]
+}

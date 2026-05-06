@@ -123,7 +123,7 @@ lerobot-eval \
     --policy.path=huangrm/MINT-libero \
     --policy.vqvae_name_or_path=<path/to/tokenizer> \
     --env.type=libero \
-    --env.task=libero_10,libero_object,libero_spatial,libero_goal \
+    --env.task=libero_10 \
     --eval.batch_size=1 \
     --eval.n_episodes=2 \
     --seed=42 \

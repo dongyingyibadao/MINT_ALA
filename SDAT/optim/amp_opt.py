@@ -92,6 +92,16 @@ class AmpOptimizer:
             ## gradient clip
             if self.early_clipping:
                 orig_norm = torch.nn.utils.clip_grad_norm_(self.paras, self.grad_clip)
+
+                # Guard against NaN/Inf gradients to avoid corrupting model weights.
+                if torch.is_tensor(orig_norm):
+                    if not torch.isfinite(orig_norm):
+                        self.optimizer.zero_grad(set_to_none=True)
+                        return orig_norm, scaler_sc
+                else:
+                    if orig_norm is not None and (not math.isfinite(float(orig_norm))):
+                        self.optimizer.zero_grad(set_to_none=True)
+                        return orig_norm, scaler_sc
             
             ## scale and step
             if self.scaler is not None:

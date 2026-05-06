@@ -1,0 +1,728 @@
+{
+  "put the white mug on the left plate and put the yellow and white mug on the right plate": {
+    "hard_neg": [
+      {
+        "text": "open the white mug on the left plate and put the yellow and white mug on the right plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the white mug on the left plate and put the yellow and white mug on the right plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put the white mug on the plate and put the chocolate pudding to the right of the plate": {
+    "hard_neg": [
+      {
+        "text": "open the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put the yellow and white mug in the microwave and close it": {
+    "hard_neg": [
+      {
+        "text": "open the yellow and white mug in the microwave and close it",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the yellow and white mug in the microwave and close it",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "turn on the stove and put the moka pot on it": {
+    "hard_neg": [
+      {
+        "text": "put the stove and put the moka pot on it",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "turn off the stove and put the moka pot on it",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put both the alphabet soup and the cream cheese box in the basket": {
+    "hard_neg": [
+      {
+        "text": "open both the alphabet soup and the cream cheese box in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push both the alphabet soup and the cream cheese box in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put both the alphabet soup and the tomato sauce in the basket": {
+    "hard_neg": [
+      {
+        "text": "open both the alphabet soup and the tomato sauce in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push both the alphabet soup and the tomato sauce in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put both moka pots on the stove": {
+    "hard_neg": [
+      {
+        "text": "open both moka pots on the stove",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push both moka pots on the stove",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put both the cream cheese box and the butter in the basket": {
+    "hard_neg": [
+      {
+        "text": "open both the cream cheese box and the butter in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push both the cream cheese box and the butter in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put the black bowl in the bottom drawer of the cabinet and close it": {
+    "hard_neg": [
+      {
+        "text": "open the black bowl in the bottom drawer of the cabinet and close it",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl in the bottom drawer of the cabinet and close it",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "pick up the book and place it in the back compartment of the caddy": {
+    "hard_neg": [
+      {
+        "text": "turn on the book and place it in the back compartment of the caddy",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the book and place it in the back compartment of the caddy",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the book in the back compartment of the caddy",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "put the bowl on the plate": {
+    "hard_neg": [
+      {
+        "text": "open the bowl on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the bowl on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put the wine bottle on the rack": {
+    "hard_neg": [
+      {
+        "text": "open the wine bottle on the rack",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the wine bottle on the rack",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "open the top drawer and put the bowl inside": {
+    "hard_neg": [
+      {
+        "text": "put the top drawer and put the bowl inside",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "close the top drawer and put the bowl inside",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put the cream cheese in the bowl": {
+    "hard_neg": [
+      {
+        "text": "open the cream cheese in the bowl",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the cream cheese in the bowl",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put the wine bottle on top of the cabinet": {
+    "hard_neg": [
+      {
+        "text": "open the wine bottle on top of the cabinet",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the wine bottle on top of the cabinet",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "push the plate to the front of the stove": {
+    "hard_neg": [
+      {
+        "text": "put the plate to the front of the stove",
+        "level": 2,
+        "type": "verb_swap"
+      },
+      {
+        "text": "open the plate to the front of the stove",
+        "level": 3,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "turn on the stove": {
+    "hard_neg": [
+      {
+        "text": "put the stove",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "turn off the stove",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put the bowl on the stove": {
+    "hard_neg": [
+      {
+        "text": "open the bowl on the stove",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the bowl on the stove",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "put the bowl on top of the cabinet": {
+    "hard_neg": [
+      {
+        "text": "open the bowl on top of the cabinet",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the bowl on top of the cabinet",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "open the middle drawer of the cabinet": {
+    "hard_neg": [
+      {
+        "text": "put the middle drawer of the cabinet",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "close the middle drawer of the cabinet",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": []
+  },
+  "pick up the orange juice and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the orange juice and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the orange juice and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the orange juice in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the ketchup and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the ketchup and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the ketchup and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the ketchup in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the cream cheese and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the cream cheese and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the cream cheese and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the cream cheese in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the bbq sauce and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the bbq sauce and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the bbq sauce and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the bbq sauce in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the alphabet soup and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the alphabet soup and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the alphabet soup and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the alphabet soup in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the milk and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the milk and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the milk and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the milk in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the salad dressing and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the salad dressing and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the salad dressing and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the salad dressing in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the butter and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the butter and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the butter and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the butter in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the tomato sauce and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the tomato sauce and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the tomato sauce and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the tomato sauce in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the chocolate pudding and place it in the basket": {
+    "hard_neg": [
+      {
+        "text": "turn on the chocolate pudding and place it in the basket",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the chocolate pudding and place it in the basket",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the chocolate pudding in the basket",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl next to the cookie box and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl next to the cookie box and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl next to the cookie box and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl next to the cookie box on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl in the top drawer of the wooden cabinet on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl on the ramekin and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl on the ramekin and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl on the ramekin and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl on the ramekin on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl on the stove and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl on the stove and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl on the stove and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl on the stove on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl between the plate and the ramekin and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl between the plate and the ramekin and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl between the plate and the ramekin and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl between the plate and the ramekin on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl on the cookie box and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl on the cookie box and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl on the cookie box and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl on the cookie box on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl next to the plate and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl next to the plate and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl next to the plate and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl next to the plate on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl next to the ramekin and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl next to the ramekin and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl next to the ramekin and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl next to the ramekin on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl from table center and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl from table center and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl from table center and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl from table center on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  },
+  "pick up the black bowl on the wooden cabinet and place it on the plate": {
+    "hard_neg": [
+      {
+        "text": "turn on the black bowl on the wooden cabinet and place it on the plate",
+        "level": 3,
+        "type": "verb_swap"
+      },
+      {
+        "text": "push the black bowl on the wooden cabinet and place it on the plate",
+        "level": 2,
+        "type": "verb_swap"
+      }
+    ],
+    "soft_pos": [
+      {
+        "text": "put the black bowl on the wooden cabinet on the plate",
+        "sim": 0.85,
+        "type": "sem_equiv"
+      }
+    ]
+  }
+}

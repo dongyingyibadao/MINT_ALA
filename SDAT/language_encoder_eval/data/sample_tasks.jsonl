@@ -1,0 +1,16 @@
+{"id": "s001", "text": "pick up apple and place in basket", "group_id": "pickup_place", "object_label": "apple", "action_label": "place", "prefix_char_end": 8, "diverge_char_start": 8}
+{"id": "s002", "text": "pick up bottle and place in basket", "group_id": "pickup_place", "object_label": "bottle", "action_label": "place", "prefix_char_end": 8, "diverge_char_start": 8}
+{"id": "s003", "text": "pick up orange and place in basket", "group_id": "pickup_place", "object_label": "orange", "action_label": "place", "prefix_char_end": 8, "diverge_char_start": 8}
+{"id": "s004", "text": "pick up can and place in basket", "group_id": "pickup_place", "object_label": "can", "action_label": "place", "prefix_char_end": 8, "diverge_char_start": 8}
+{"id": "s005", "text": "pick up apple and throw in bin", "group_id": "pickup_throw", "object_label": "apple", "action_label": "throw", "prefix_char_end": 8, "diverge_char_start": 8}
+{"id": "s006", "text": "pick up bottle and throw in bin", "group_id": "pickup_throw", "object_label": "bottle", "action_label": "throw", "prefix_char_end": 8, "diverge_char_start": 8}
+{"id": "s007", "text": "pick up orange and throw in bin", "group_id": "pickup_throw", "object_label": "orange", "action_label": "throw", "prefix_char_end": 8, "diverge_char_start": 8}
+{"id": "s008", "text": "pick up can and throw in bin", "group_id": "pickup_throw", "object_label": "can", "action_label": "throw", "prefix_char_end": 8, "diverge_char_start": 8}
+{"id": "s009", "text": "open fridge and place apple inside", "group_id": "open_place", "object_label": "apple", "action_label": "open_place", "prefix_char_end": 5, "diverge_char_start": 17}
+{"id": "s010", "text": "open fridge and place bottle inside", "group_id": "open_place", "object_label": "bottle", "action_label": "open_place", "prefix_char_end": 5, "diverge_char_start": 17}
+{"id": "s011", "text": "open cabinet and place apple inside", "group_id": "open_place", "object_label": "apple", "action_label": "open_place", "prefix_char_end": 5, "diverge_char_start": 18}
+{"id": "s012", "text": "open cabinet and place bottle inside", "group_id": "open_place", "object_label": "bottle", "action_label": "open_place", "prefix_char_end": 5, "diverge_char_start": 18}
+{"id": "s013", "text": "move apple from table to sink", "group_id": "move_to_sink", "object_label": "apple", "action_label": "move", "prefix_char_end": 5, "diverge_char_start": 5}
+{"id": "s014", "text": "move bottle from table to sink", "group_id": "move_to_sink", "object_label": "bottle", "action_label": "move", "prefix_char_end": 5, "diverge_char_start": 5}
+{"id": "s015", "text": "move orange from table to sink", "group_id": "move_to_sink", "object_label": "orange", "action_label": "move", "prefix_char_end": 5, "diverge_char_start": 5}
+{"id": "s016", "text": "move can from table to sink", "group_id": "move_to_sink", "object_label": "can", "action_label": "move", "prefix_char_end": 5, "diverge_char_start": 5}

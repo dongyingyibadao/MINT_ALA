@@ -61,6 +61,7 @@ def build_vqvae_model(
         patch_nums=patch_nums, # number of patches for each scale
         test_mode=False,
         patchwise=patchwise,  # NEW: pass patchwise config
+        **kwargs,
         ).to(device)
 
     ### initialize the model weight

@@ -4,15 +4,25 @@ defaults:
 # Dedicated VQ-VAE training config for LeRobotDataset format.
 exp_name: SDAT_training
 
+# Output directory name (user-defined run label).
+# Final path: outputs/sdat/<phase>/<output_name>/<timestamp>
+# If empty, path becomes: outputs/sdat/<phase>/<timestamp>
+output_name: ""
+
 # LeRobot dataset locator
-repo_id: HuggingFaceVLA/libero
+# Final dataset path = ${root}/${repo_id}
+# -> /inspire/hdd/project/robot-decision/public/datasets/HuggingFaceVLA_cus/libero
+repo_id: HuggingFaceVLA_cus/libero
+# LeRobotDataset expects `root` to be the dataset directory containing `data/` and `meta/`.
+root: /inspire/hdd/project/robot-decision/public/datasets/HuggingFaceVLA_cus/libero
 
 # Runtime
 train_gpus: [0,1,2,3]
 mix_precision: false
 amp_dtype: bf16
 seed: 42
-dry: false
+# Offline-friendly: disable wandb online logging.
+dry: true
 
 # Sequence/action
 horizon: 16
@@ -21,12 +31,19 @@ action_dim: 7
 
 batch_size: 128
 num_workers: 8
+# Optional stage-specific dataloader knobs.
+# Defaults fall back to batch_size/num_workers when not overridden.
+stage1_batch_size: 128
+stage2_batch_size: 128
+align_batch_size: 128
+stage1_num_workers: 8
+stage2_num_workers: 8
+align_num_workers: 8
 action_norm_mode: none   # gaussian | minmax | quantile | none
 
 # Training
 epochs: 100
 save_freq: 20
-ckpt_interval: 20
 
 # Optimizer
 opt: adamw
@@ -41,11 +58,106 @@ vwpe: 0.3
 vsche: cos
 ac: 1
 dct_loss_weight: 0.1
+use_dct_loss: true          # ablation switch: false = drop DCT frequency loss entirely
+
+# Representation distillation (Method B): prevent alignment forgetting during reconstruction.
+# Requires: train_strategy = recon_only (with init_from_align_ckpt) or two_stage_align_recon.
+# A frozen snapshot of the Stage-1 encoder is kept as teacher; cosine distance to the
+# current encoder is added to the reconstruction loss at weight distill_loss_weight.
+# Formula: L_distill = 1 - mean_cosine(z_student, z_teacher)
+use_distill_loss: false      # set true to activate; auto-snapshot on recon phase entry
+distill_loss_weight: 0.1    # initial weight λ for distillation term; tune 0.05~0.2
+# Annealing: linearly decay distill weight from distill_loss_weight → distill_anneal_end_weight
+# over distill_anneal_epochs reconstruction epochs.
+# 0 = constant throughout (no annealing).
+# Recommended: distill_anneal_epochs = total recon epochs, distill_anneal_end_weight = 0.01
+distill_anneal_epochs: 0        # number of recon epochs over which to anneal; 0 = constant
+distill_anneal_end_weight: 0.01 # final weight after annealing completes
+
+# Semantic alignment controls
+# The three flags (align_enable, align_episode_level, dual_stream_enable) are
+# auto-inferred from train_strategy:
+#   align_only / two_stage_align_recon → all three = true
+#   recon_only                         → all three = false
+#   standard                           → read from these explicit overrides
+align_enable: false               # (standard only) master switch for semantic alignment
+align_episode_level: false        # (standard only) episode-level alignment
+dual_stream_enable: false         # (standard only) recon + align dual-stream
+
+# Training strategy
+# - align_only             : only semantic alignment, saves checkpoints usable by recon_only
+# - recon_only             : only reconstruction; loads encoder weights from init_from_align_ckpt
+# - two_stage_align_recon  : stage-1 align (stage1_align_epochs) then stage-2 reconstruction, combined
+# - standard               : reconstruction-only baseline, no alignment
+train_strategy: standard
+init_from_align_ckpt: ""          # for recon_only: path to align-only ckpt dir or .pth file
+stage1_align_epochs: 20           # max epoch budget for semantic-only stage when using two_stage_align_recon
+stage1_freeze_codebook_decoder: true  # stage1 freezes quantizer+decoder path
+stage1_use_episode_loader: true   # true: stage1 iterates episode dataloader directly (faster, episode-based progress)
+stage1_align_every: 1             # stage1 align update interval in training steps
+stage1_align_chunk_budget: 0    # stage1 max chunks per align update; <=0 uses all chunks
+stage1_loss_scale: 1.0            # scalar for stage1 align-only loss
+stage1_log_every: 1               # stage1 logging interval for alignment metrics
+
+# Episode sampling for align stream
+episode_temporal_stride: 1        # episode downsample factor before chunking; 1 means no downsampling
+episode_min_len: 16               # drop/pad episodes shorter than this
+episode_max_len: 0                # 0 means no random truncation; >0 means random crop max length per episode
+
+# Episode chunking for align stream
+align_chunk_size: 16              # chunk/window length used to encode episode segments
+align_chunk_stride: 4             # slide step between neighboring chunks; smaller -> denser overlap
+
+# Legacy injection schedule knobs were removed from defaults for simplicity.
+# If needed for old experiments, these keys are still supported as runtime overrides.
+
+# Text/mask fields used by alignment
+align_text_keys: [instruction, language, text, task_description, task]  # keys searched in batch for text input
+align_action_mask_keys: [action_mask, action_pad_mask, action_is_pad]   # keys searched in batch for valid-action mask
+
+# Text encoder / projection head
+align_model_name: BAAI/bge-large-en-v1.5  # frozen text encoder backbone
+align_proj_dim: 256                       # action/text projection embedding dimension
+
+# Unified sequence alignment objective
+align_objective: seq_soft_nce      # unified objective over action_seq(latent) and text_tokens
+align_seq_weight: 0.1              # main weight for sequence alignment objective
+align_seq_temperature: 0.07        # temperature for pair logits in seq contrastive objective
+align_soft_label_temperature: 0.07 # temperature for soft targets derived from task-text similarity
+align_seq_pooling_mode: token_logsumexp  # token_max | token_logsumexp
+align_action_pooling_mode: token_lse   # token_mean | token_lse (action-token aggregation over time)
+align_action_lse_temperature: 0.5      # temperature for action token logsumexp pooling
+align_soft_label_mix: 1.0          # 1.0=fully soft target, 0.0=hard one-hot
+
+# Verb-aware soft target mixing
+# Mixes BGE-derived soft targets with verb-based prior to improve verb discrimination.
+# Formula: soft_targets = (1-α)·softmax(S_BGE/τ) + α·softmax(S_verb/τ_v)
+align_verb_file: "/inspire/ssd/project/robot-decision/laijunxi-CZXS25230141/MINT_RM/MINT/SDAT/encoder_eval/verb_groups.json"                # path to verb_groups.json (from extract_verbs.py); empty = disabled
+align_verb_prior_weight: 0.4      # α ∈ [0,1]; 0.0 = pure BGE (backward compatible)
+align_verb_prior_temperature: 0.1  # τ_v for verb cosine similarity softmax
+# Anneal verb prior weight from align_verb_prior_weight → 0 over N epochs.
+# 0 = no annealing (constant throughout training).
+align_verb_anneal_epochs: 0
+
+# Trainable language-side adapter (VerbAwareTextAdapter)
+# Stacked on top of frozen BGE; learns to produce verb-sensitive token/global features.
+# Zero-initialised → starts as identity, safe to enable on any existing run.
+align_text_adapter_enable: false   # set true to activate adapter training
+align_text_adapter_bottleneck_dim: 128  # bottleneck dim of the MLP residual block
+
+# Verb-swap hard-negative text augmentation (pref_loss)
+# Pre-built offline via: python -m SDAT.text_augment.build_table --tasks_parquet ...
+# Empty string = disabled (default); set to path of augment_table.json to enable.
+augment_table_path: ""
+
+# Warmup / tokenization
+align_warmup_steps: 2000           # warmup steps for seq_soft_nce weight
+align_max_length: 64               # max tokenized text length for text encoder
 
 # Model
 codebook_size: 512
 codebook_dim: 32
-ch: 32
+ch: 48
 ch_mult: [2, 4, 8]
 dropout: 0.1
 
